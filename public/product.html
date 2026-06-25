@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | ShopSphere</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-logo">
+        <i class="fa-solid fa-bag-shopping"></i> ShopSphere
+      </a>
+      
+      <form class="navbar-search" id="global-search-form">
+        <div class="search-wrapper">
+          <input type="text" id="global-search-input" placeholder="Search for products, brands, and categories...">
+          <button type="submit" class="search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </form>
+
+      <div class="navbar-nav" id="navbar-nav-links">
+        <div class="loader-spinner" style="width:20px;height:20px;margin:0;"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Product Details Content -->
+  <main class="main-content container">
+    <div style="margin-bottom: 24px;">
+      <a href="/" class="nav-link" style="display:inline-flex;color:var(--text-muted);font-weight:600;"><i class="fa-solid fa-arrow-left"></i> Back to Storefront</a>
+    </div>
+
+    <!-- Main View Loading Spinner -->
+    <div id="product-details-loading">
+      <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Product Layout (Injected dynamically) -->
+    <div id="product-details-content" style="display:none;">
+      <div class="product-view-layout">
+        <!-- Gallery Section -->
+        <div class="product-view-gallery">
+          <img id="product-view-img" src="" alt="">
+        </div>
+        
+        <!-- Info Section -->
+        <div class="product-view-info">
+          <span class="product-view-category" id="product-view-category-name">Category</span>
+          <h1 class="product-view-title" id="product-view-title-text">Product Title</h1>
+          
+          <div class="product-rating" style="margin-bottom:16px;">
+            <span class="star-rating" id="product-view-stars"></span>
+            <span class="rating-count" id="product-view-reviews-text">(0 reviews)</span>
+          </div>
+
+          <div class="product-view-price" id="product-view-price-value">$0.00</div>
+          
+          <p class="product-view-description" id="product-view-desc-text">Description</p>
+          
+          <div class="product-stock-status">
+            Availability: <span id="product-view-stock-tag" class="stock-tag">In Stock</span>
+          </div>
+
+          <!-- Quantity Selector -->
+          <div class="qty-selector" id="product-qty-row">
+            <label style="font-weight:600;color:var(--secondary-color);">Quantity:</label>
+            <div class="qty-control">
+              <button id="qty-minus"><i class="fa-solid fa-minus"></i></button>
+              <span id="qty-display-val">1</span>
+              <button id="qty-plus"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+
+          <!-- Call to Action Buttons -->
+          <div class="action-buttons">
+            <button class="primary-btn" id="add-cart-large-btn" style="flex-grow:1;padding:16px;">
+              <i class="fa-solid fa-cart-shopping"></i> Add to Shopping Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products Grid -->
+      <section class="related-section" style="margin-top:64px;">
+        <h2 class="section-title" style="margin-bottom:24px;">Customers Also Bought</h2>
+        <div class="products-grid" id="related-products-grid">
+          <!-- Injected dynamically -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Error State -->
+    <div class="card-panel empty-state" id="product-details-error" style="display:none;">
+      <i class="fa-solid fa-triangle-exclamation" style="font-size:48px;color:var(--danger-color);margin-bottom:16px;"></i>
+      <h3>Product not found</h3>
+      <p>The product you are trying to view does not exist or has been removed from our catalog.</p>
+      <a href="/" class="primary-btn">Return to Storefront</a>
+    </div>
+
+  </main>
+
+  <!-- Core Scripts -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/product.js"></script>
+</body>
+</html>

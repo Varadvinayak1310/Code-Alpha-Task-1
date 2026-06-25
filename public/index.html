@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopSphere | Curated Premium Marketplace</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <!-- FontAwesome Icons for clean UI accents -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Premium Navigation Header -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-logo">
+        <i class="fa-solid fa-bag-shopping"></i> ShopSphere
+      </a>
+      
+      <form class="navbar-search" id="global-search-form">
+        <div class="search-wrapper">
+          <input type="text" id="global-search-input" placeholder="Search for products, brands, and categories...">
+          <button type="submit" class="search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </form>
+
+      <div class="navbar-nav" id="navbar-nav-links">
+        <!-- Injected dynamically by App.renderHeaderState() in app.js -->
+        <div class="loader-spinner" style="width:20px;height:20px;margin:0;"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Storefront Layout -->
+  <main class="main-content container">
+    
+    <!-- Hero Banner Carousel/Promotion -->
+    <section class="hero-banner">
+      <div class="hero-content">
+        <span class="hero-tag">Summer Collection 2026</span>
+        <h1>Elevate Your Lifestyle with Premium Essentials</h1>
+        <p>Explore curated, high-quality electronics, modern fashion apparel, and ergonomic home decor. Free shipping on orders over $100.</p>
+        <a href="#product-storefront" class="hero-btn">Shop Collection</a>
+      </div>
+      <div class="hero-graphics-placeholder" style="flex-grow:1;display:flex;justify-content:flex-end;align-items:center;opacity:0.8;">
+        <!-- Visual design element using purely CSS/Gradient vectors -->
+        <div style="width:220px;height:220px;border-radius:50%;background:linear-gradient(45deg, var(--primary-color), var(--accent-color));filter:blur(30px);animation:spin 12s linear infinite;"></div>
+      </div>
+    </section>
+
+    <!-- Category Pills Filter -->
+    <section class="category-section">
+      <div class="category-container" id="category-pills">
+        <span class="category-pill active" data-category="">All Categories</span>
+        <span class="category-pill" data-category="Electronics">Electronics</span>
+        <span class="category-pill" data-category="Fashion">Fashion</span>
+        <span class="category-pill" data-category="Home & Kitchen">Home & Kitchen</span>
+        <span class="category-pill" data-category="Books">Books</span>
+      </div>
+    </section>
+
+    <!-- Product Grid Header Toolbar -->
+    <section class="storefront-header" id="product-storefront">
+      <h2 class="section-title" id="storefront-title">Popular Products</h2>
+      <div class="sort-select-wrapper">
+        <label for="storefront-sort">Sort by:</label>
+        <select id="storefront-sort" class="sort-select">
+          <option value="newest">Newest Arrivals</option>
+          <option value="popularity">Popularity</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Products Display Area -->
+    <section id="products-loading-state">
+      <div class="loader-spinner"></div>
+    </section>
+
+    <section class="products-grid" id="products-list-grid" style="display:none;">
+      <!-- Product Cards are injected here dynamically by home.js -->
+    </section>
+
+    <!-- Empty State -->
+    <section class="card-panel empty-state" id="products-empty-state" style="display:none;">
+      <i class="fa-solid fa-face-frown" style="font-size:48px;color:var(--text-muted);margin-bottom:16px;"></i>
+      <h3>No products found</h3>
+      <p>We couldn't find any products matching your search criteria. Try using different keywords or filters.</p>
+      <button class="primary-btn" id="reset-search-btn">View All Products</button>
+    </section>
+
+  </main>
+
+  <!-- Essential JS Core Utilities -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+  <!-- Page-specific script -->
+  <script src="/static/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | ShopSphere</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-logo">
+        <i class="fa-solid fa-bag-shopping"></i> ShopSphere
+      </a>
+      
+      <form class="navbar-search" id="global-search-form">
+        <div class="search-wrapper">
+          <input type="text" id="global-search-input" placeholder="Search for products, brands, and categories...">
+          <button type="submit" class="search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </form>
+
+      <div class="navbar-nav" id="navbar-nav-links">
+        <div class="loader-spinner" style="width:20px;height:20px;margin:0;"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Shopping Cart Layout -->
+  <main class="main-content container">
+    <h1 class="section-title" style="margin-bottom: 24px;">Shopping Cart</h1>
+
+    <!-- Loading Spinner -->
+    <div id="cart-loading">
+      <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Active Cart Container -->
+    <div class="cart-layout" id="cart-active-content" style="display:none;">
+      <!-- Left Panel: Cart Items -->
+      <div class="card-panel" style="padding: 12px 24px;">
+        <div class="cart-items-list" id="cart-items-container">
+          <!-- Injected dynamically by cart.js -->
+        </div>
+      </div>
+
+      <!-- Right Panel: Order Summary Card -->
+      <div class="card-panel summary-panel">
+        <h2>Order Summary</h2>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Tax (10%)</span>
+          <span id="summary-tax">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping Fee</span>
+          <span id="summary-shipping">$0.00</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total Amount</span>
+          <span id="summary-total">$0.00</span>
+        </div>
+        <a href="/checkout" class="primary-btn checkout-btn" style="text-align:center;">
+          Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Empty / Guest State Panel -->
+    <div class="card-panel empty-state" id="cart-empty-state" style="display:none;">
+      <i class="fa-solid fa-cart-shopping" style="font-size:48px;color:var(--text-muted);margin-bottom:16px;"></i>
+      <h3 id="empty-state-title">Your Cart is Empty</h3>
+      <p id="empty-state-text">You haven't added any products to your cart yet. Explore our top categories and start shopping!</p>
+      <div id="empty-state-actions" style="margin-top:24px;">
+        <a href="/" class="primary-btn">Start Shopping</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Core Scripts -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/cart.js"></script>
+</body>
+</html>

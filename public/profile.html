@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | ShopSphere</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-logo">
+        <i class="fa-solid fa-bag-shopping"></i> ShopSphere
+      </a>
+      
+      <form class="navbar-search" id="global-search-form">
+        <div class="search-wrapper">
+          <input type="text" id="global-search-input" placeholder="Search for products, brands, and categories...">
+          <button type="submit" class="search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </form>
+
+      <div class="navbar-nav" id="navbar-nav-links">
+        <div class="loader-spinner" style="width:20px;height:20px;margin:0;"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Content -->
+  <main class="main-content container">
+    <h1 class="section-title" style="margin-bottom: 28px;">My Account</h1>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+      
+      <!-- Sidebar Navigation -->
+      <aside class="dashboard-sidebar">
+        <button class="sidebar-tab active" data-target="profile-settings-tab">
+          <i class="fa-solid fa-user-gear"></i> Profile Settings
+        </button>
+        <button class="sidebar-tab" data-target="order-history-tab">
+          <i class="fa-solid fa-clock-history"></i> Order History
+        </button>
+      </aside>
+
+      <!-- Main Panel Views -->
+      <div class="dashboard-panes-wrapper">
+        
+        <!-- Tab 1: Profile Settings -->
+        <div class="tab-pane active" id="profile-settings-tab">
+          <div class="card-panel">
+            <h2 style="font-size:20px;font-weight:800;margin-bottom:20px;border-bottom:1px solid var(--border-color);padding-bottom:12px;">Personal Details</h2>
+            
+            <form id="profile-update-form">
+              <div class="form-group">
+                <label for="profile-name">Full Name</label>
+                <input type="text" id="profile-name" class="form-control" required placeholder="John Doe">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profile-email">Email Address</label>
+                  <input type="email" id="profile-email" class="form-control" disabled>
+                </div>
+                <div class="form-group">
+                  <label for="profile-phone">Phone Number</label>
+                  <input type="text" id="profile-phone" class="form-control" placeholder="123-456-7890">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="profile-address">Default Shipping Address</label>
+                <textarea id="profile-address" class="form-control" rows="4" placeholder="Enter your shipping street address, apartment number, state, city, and zip code"></textarea>
+              </div>
+
+              <button type="submit" class="primary-btn" id="update-profile-btn" style="padding: 12px 24px;">
+                <i class="fa-solid fa-circle-check"></i> Save Profile Details
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab 2: Order History -->
+        <div class="tab-pane" id="order-history-tab">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date & Time</th>
+                  <th>Total Amount</th>
+                  <th>Order Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body">
+                <!-- Filled dynamically by profile.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty Order History State -->
+          <div class="card-panel empty-state" id="orders-empty-state" style="display:none; border: 1px solid var(--border-color);">
+            <i class="fa-solid fa-box-open" style="font-size:48px;color:var(--text-muted);margin-bottom:16px;"></i>
+            <h3>No orders placed yet</h3>
+            <p>Once you complete a purchase, your complete receipt, tracking details, and purchase records will appear here.</p>
+            <a href="/" class="primary-btn">Explore Products</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Order Items Details Modal -->
+    <div class="modal-overlay" id="order-details-modal">
+      <div class="modal-container" style="max-width: 600px;">
+        <div class="modal-header">
+          <h3 class="modal-title" id="order-modal-title">Order Details</h3>
+          <button class="modal-close-btn" id="order-modal-close">&times;</button>
+        </div>
+        <div class="modal-body" id="order-modal-body">
+          <!-- Injected dynamically -->
+        </div>
+        <div class="modal-footer">
+          <button class="secondary-btn" id="order-modal-ok" style="padding: 8px 16px;">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Core Scripts -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/profile.js"></script>
+</body>
+</html>

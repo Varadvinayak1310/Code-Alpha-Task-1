@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | ShopSphere</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-logo">
+        <i class="fa-solid fa-bag-shopping"></i> ShopSphere
+      </a>
+      
+      <form class="navbar-search" id="global-search-form">
+        <div class="search-wrapper">
+          <input type="text" id="global-search-input" placeholder="Search for products, brands, and categories...">
+          <button type="submit" class="search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </form>
+
+      <div class="navbar-nav" id="navbar-nav-links">
+        <div class="loader-spinner" style="width:20px;height:20px;margin:0;"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Checkout View Layout -->
+  <main class="main-content container">
+    <h1 class="section-title" style="margin-bottom: 24px;">Secure Checkout</h1>
+
+    <!-- Loading Spinner -->
+    <div id="checkout-loading">
+      <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Active Checkout Content -->
+    <form class="cart-layout" id="checkout-active-content" style="display:none;">
+      
+      <!-- Left Panel: Shipping Form -->
+      <div class="card-panel">
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:20px;border-bottom:1px solid var(--border-color);padding-bottom:12px;">Shipping Information</h2>
+        
+        <div class="form-group">
+          <label for="shipping-name">Full Name</label>
+          <input type="text" id="shipping-name" class="form-control" required placeholder="John Doe">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="shipping-email">Email Address</label>
+            <input type="email" id="shipping-email" class="form-control" required placeholder="name@example.com" disabled>
+          </div>
+          <div class="form-group">
+            <label for="shipping-phone">Phone Number</label>
+            <input type="text" id="shipping-phone" class="form-control" required placeholder="123-456-7890">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="shipping-address-text">Shipping Address</label>
+          <textarea id="shipping-address-text" class="form-control" rows="3" required placeholder="Street address, Apartment, Suite, Unit"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="shipping-city">City</label>
+            <input type="text" id="shipping-city" class="form-control" required placeholder="New York">
+          </div>
+          <div class="form-group">
+            <label for="shipping-zip">Zip Code / Postal Code</label>
+            <input type="text" id="shipping-zip" class="form-control" required placeholder="10001">
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Order Review Summary Card -->
+      <div class="card-panel summary-panel">
+        <h2>Review Order Items</h2>
+        
+        <!-- Cart Items Preview list -->
+        <div id="checkout-items-preview" style="max-height: 200px; overflow-y: auto; margin-bottom: 20px; border-bottom:1px solid var(--border-color); padding-bottom: 12px; display:flex; flex-direction:column; gap:12px;">
+          <!-- Injected dynamically -->
+        </div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="checkout-subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax (10%)</span>
+          <span id="checkout-tax">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping Fee</span>
+          <span id="checkout-shipping">$0.00</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total Amount</span>
+          <span id="checkout-total">$0.00</span>
+        </div>
+
+        <div class="error-message" id="checkout-error-msg" style="margin-bottom:16px;"></div>
+
+        <button type="submit" class="primary-btn checkout-btn" id="place-order-btn" style="padding: 14px 24px;">
+          <i class="fa-solid fa-lock"></i> Place Secure Order
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Success Confirmation Dialog Overlay -->
+    <div class="modal-overlay" id="order-success-modal">
+      <div class="modal-container" style="max-width: 450px; text-align: center; padding: 40px 24px;">
+        <i class="fa-solid fa-circle-check" style="font-size: 64px; color: var(--success-color); margin-bottom: 20px;"></i>
+        <h2 style="font-weight: 850; color: var(--secondary-color); margin-bottom: 12px;">Order Placed!</h2>
+        <p style="color: var(--text-muted); margin-bottom: 8px;">Thank you for shopping with ShopSphere.</p>
+        <p style="font-size:14px; font-weight:600; color:var(--text-main); margin-bottom: 24px;">
+          Order ID: <span id="confirmed-order-id" style="color:var(--primary-color);">#10029</span>
+        </p>
+        <a href="/profile" class="primary-btn" style="display:inline-block; width:100%;">View Order History</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Core Scripts -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/checkout.js"></script>
+</body>
+</html>

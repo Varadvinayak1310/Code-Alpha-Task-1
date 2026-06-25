@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | ShopSphere</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-logo">
+        <i class="fa-solid fa-bag-shopping"></i> ShopSphere
+      </a>
+      
+      <form class="navbar-search" id="global-search-form">
+        <div class="search-wrapper">
+          <input type="text" id="global-search-input" placeholder="Search for products, brands, and categories...">
+          <button type="submit" class="search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </form>
+
+      <div class="navbar-nav" id="navbar-nav-links">
+        <div class="loader-spinner" style="width:20px;height:20px;margin:0;"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Admin Panel Layout -->
+  <main class="main-content container">
+    <h1 class="section-title" style="margin-bottom: 28px;">Admin Dashboard</h1>
+
+    <div class="dashboard-layout">
+      
+      <!-- Sidebar Navigation -->
+      <aside class="dashboard-sidebar">
+        <button class="sidebar-tab active" data-target="admin-products-tab">
+          <i class="fa-solid fa-boxes-stacked"></i> Products Catalog
+        </button>
+        <button class="sidebar-tab" data-target="admin-orders-tab">
+          <i class="fa-solid fa-list-check"></i> Orders Manager
+        </button>
+        <button class="sidebar-tab" data-target="admin-users-tab">
+          <i class="fa-solid fa-users"></i> Users Directory
+        </button>
+      </aside>
+
+      <!-- Main Panel Views -->
+      <div class="dashboard-panes-wrapper">
+        
+        <!-- Tab 1: Products Catalog -->
+        <div class="tab-pane active" id="admin-products-tab">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h2 style="font-size:18px; font-weight:800;">Manage Products</h2>
+            <button class="primary-btn" id="add-product-modal-trigger" style="padding: 8px 16px; font-size:13px;">
+              <i class="fa-solid fa-plus"></i> Add New Product
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table-body">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Orders Manager -->
+        <div class="tab-pane" id="admin-orders-tab">
+          <h2 style="font-size:18px; font-weight:800; margin-bottom:20px;">Customer Orders</h2>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer Email</th>
+                  <th>Total Amount</th>
+                  <th>Status</th>
+                  <th>Ordered At</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-table-body">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Users Directory -->
+        <div class="tab-pane" id="admin-users-tab">
+          <h2 style="font-size:18px; font-weight:800; margin-bottom:20px;">User Registry</h2>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Access Role</th>
+                  <th>Date Joined</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-table-body">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Modal 1: Add / Edit Product -->
+    <div class="modal-overlay" id="product-form-modal">
+      <div class="modal-container" style="max-width: 500px;">
+        <form id="product-crud-form">
+          <input type="hidden" id="crud-product-id">
+          
+          <div class="modal-header">
+            <h3 class="modal-title" id="product-modal-title">Add New Product</h3>
+            <button type="button" class="modal-close-btn" class="crud-modal-close" id="product-modal-close">&times;</button>
+          </div>
+          
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="crud-name">Product Name</label>
+              <input type="text" id="crud-name" class="form-control" required placeholder="e.g. Aura Sound Headphones">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="crud-category">Category</label>
+                <select id="crud-category" class="form-control" required>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Fashion">Fashion</option>
+                  <option value="Home & Kitchen">Home & Kitchen</option>
+                  <option value="Books">Books</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="crud-price">Price ($)</label>
+                <input type="number" step="0.01" id="crud-price" class="form-control" required placeholder="199.99">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="crud-stock">Stock Quantity</label>
+              <input type="number" id="crud-stock" class="form-control" required placeholder="50">
+            </div>
+
+            <div class="form-group">
+              <label for="crud-image">Image URL</label>
+              <input type="url" id="crud-image" class="form-control" placeholder="https://unsplash.com/photo-...">
+            </div>
+
+            <div class="form-group">
+              <label for="crud-description">Description</label>
+              <textarea id="crud-description" class="form-control" required rows="4" placeholder="Enter product detailed specifications..."></textarea>
+            </div>
+          </div>
+          
+          <div class="modal-footer">
+            <button type="button" class="secondary-btn" id="product-modal-cancel">Cancel</button>
+            <button type="submit" class="primary-btn" id="product-submit-btn">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 2: Edit Order Status Details -->
+    <div class="modal-overlay" id="admin-order-modal">
+      <div class="modal-container" style="max-width: 550px;">
+        <div class="modal-header">
+          <h3 class="modal-title" id="admin-order-title">Update Order #0</h3>
+          <button class="modal-close-btn" id="admin-order-close">&times;</button>
+        </div>
+        <div class="modal-body" id="admin-order-body">
+          <!-- Injected dynamically -->
+        </div>
+        <div class="modal-footer">
+          <button class="secondary-btn" id="admin-order-cancel">Cancel</button>
+          <button class="primary-btn" id="admin-order-save">Save Order Status</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Core Scripts -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>
